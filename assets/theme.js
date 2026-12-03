@@ -293,14 +293,14 @@ document.documentElement.classList.add('js');
     });
   }
 
-  function updateCartCount(count) {
+  function updateCartCount(count, animate = false) {
     document.querySelectorAll('[data-cart-count]').forEach((badge) => {
       badge.textContent = count;
       badge.hidden = count === 0;
       const link = badge.closest('a');
       if (link) {
         link.setAttribute('aria-label', `Cart, ${count} items`);
-        if (document.body.classList.contains('magic-mode') && !reducedMotion.matches) {
+        if (animate && document.body.classList.contains('magic-mode') && !reducedMotion.matches) {
           link.classList.remove('fx-cart-pop');
           void link.offsetWidth;
           link.classList.add('fx-cart-pop');
@@ -316,7 +316,7 @@ document.documentElement.classList.add('js');
     const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart.js`, { headers: { Accept: 'application/json' } });
     if (!response.ok) return;
     const cart = await response.json();
-    if (request === cartCountRequest) updateCartCount(cart.item_count);
+    if (request === cartCountRequest) updateCartCount(cart.item_count, true);
   }
 
   function initCartDrawer() {

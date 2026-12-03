@@ -46,6 +46,7 @@
 }
 
 html {
+  scrollbar-gutter: stable;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
