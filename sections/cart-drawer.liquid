@@ -1,0 +1,79 @@
+{%- liquid
+  assign shipping_goal = 6500
+  assign remaining = shipping_goal | minus: cart.total_price | at_least: 0
+  assign progress = cart.total_price | at_most: shipping_goal
+  assign city = customer.default_address.city | strip | downcase
+  assign ottawa_address = false
+  if city == 'ottawa' and customer.default_address.province_code == 'ON' and customer.default_address.country_code == 'CA'
+    assign ottawa_address = true
+  endif
+-%}
+<dialog id="CartDrawer" class="bag-drawer" aria-labelledby="BagTitle" data-section="{{ section.id }}" data-cart-url="{{ routes.cart_url }}" data-ottawa-address="{{ ottawa_address }}">
+  <header class="bag-head">
+    <h2 id="BagTitle">Your bag</h2>
+    <button type="button" class="bag-close" aria-label="Close cart" data-bag-close autofocus>{% render 'icon', name: 'close' %}</button>
+  </header>
+  <p class="bag-error" data-bag-error role="alert" hidden><span data-bag-message>We couldn’t refresh your bag.</span> <a href="{{ routes.cart_url }}">Open the cart</a></p>
+  <div class="bag-content" data-bag-content data-count="{{ cart.item_count }}">
+    {%- if localization.country.iso_code == 'CA' and cart.currency.iso_code == 'CAD' -%}
+      <div class="bag-shipping">
+        <div class="bag-shipping__standard">
+          <p>{% if remaining > 0 %}You’re <strong>{{ remaining | money }}</strong> away from free shipping in Canada.{% else %}<strong>You’ve reached free shipping in Canada.</strong>{% endif %}</p>
+          <progress value="{{ progress }}" max="{{ shipping_goal }}" aria-label="Progress toward CA$65 free shipping"></progress>
+          <div class="bag-scale"><span>$0</span><span>$65 CAD</span></div>
+          <button class="bag-text-button" type="button" data-bag-location="ottawa">In Ottawa?</button>
+        </div>
+        <div class="bag-shipping__local">
+          <p><strong>Ottawa local delivery is free.</strong></p>
+          <button class="bag-text-button" type="button" data-bag-location="shipping">Shipping elsewhere?</button>
+        </div>
+      </div>
+    {%- endif -%}
+    {% if cart.item_count == 0 %}
+      <div class="bag-empty">
+        {% render 'icon', name: 'bag' %}
+        <p>Your bag is empty.</p>
+        <button type="button" class="button" data-bag-close>Continue shopping</button>
+      </div>
+    {% else %}
+      <ul class="bag-items" aria-label="Items in your bag">
+        {% for item in cart.items %}
+          <li class="bag-item" data-bag-key="{{ item.key | escape }}">
+            <a href="{{ item.url }}" aria-label="{{ item.product.title | escape }}">
+              {% if item.image %}{{ item.image | image_url: width: 180 | image_tag: loading: 'lazy', alt: '' }}{% endif %}
+            </a>
+            <div>
+              <a class="bag-item__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+              {% unless item.product.has_only_default_variant %}<p class="bag-meta">{{ item.variant.title | escape }}</p>{% endunless %}
+              {% if item.selling_plan_allocation %}<p class="bag-meta">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>{% endif %}
+              {% for property in item.properties %}
+                {% assign prefix = property.first | slice: 0 %}
+                {% if prefix != '_' and property.last != blank %}<p class="bag-meta">{{ property.first | escape }}: {{ property.last | escape }}</p>{% endif %}
+              {% endfor %}
+              <div class="bag-controls">
+                <div class="bag-stepper">
+                  <button type="button" data-bag-qty="{{ item.quantity | minus: 1 }}" aria-label="Decrease quantity of {{ item.product.title | escape }}">−</button>
+                  <span aria-label="Quantity">{{ item.quantity }}</span>
+                  <button type="button" data-bag-qty="{{ item.quantity | plus: 1 }}" aria-label="Increase quantity of {{ item.product.title | escape }}">+</button>
+                </div>
+                <strong>{{ item.final_line_price | money }}</strong>
+              </div>
+              <button type="button" class="bag-text-button" data-bag-qty="0" aria-label="Remove {{ item.product.title | escape }}">Remove</button>
+            </div>
+          </li>
+        {% endfor %}
+      </ul>
+      <footer class="bag-footer">
+        <div class="bag-total"><span>Subtotal</span><strong>{{ cart.total_price | money_with_currency }}</strong></div>
+        <p class="bag-meta">Taxes and shipping calculated at checkout.</p>
+        <form action="{{ routes.cart_url }}" method="post">
+          <button class="button button--full" type="submit" name="checkout">Checkout</button>
+        </form>
+        <a class="bag-text-button" href="{{ routes.cart_url }}">View full cart</a>
+      </footer>
+    {% endif %}
+  </div>
+</dialog>
+{% schema %}
+{ "name": "Cart drawer", "settings": [] }
+{% endschema %}

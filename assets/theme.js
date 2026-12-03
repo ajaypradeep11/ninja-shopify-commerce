@@ -319,6 +319,121 @@ document.documentElement.classList.add('js');
     if (request === cartCountRequest) updateCartCount(cart.item_count);
   }
 
+  function initCartDrawer() {
+    const drawer = document.getElementById('CartDrawer');
+    if (!drawer || typeof drawer.showModal !== 'function') return;
+    const root = window.Shopify?.routes?.root || '/';
+    const section = drawer.dataset.section;
+    const error = drawer.querySelector('[data-bag-error]');
+    const closeButton = drawer.querySelector('[data-bag-close]');
+    let content = drawer.querySelector('[data-bag-content]');
+    let pending = Promise.resolve();
+    let changed = false;
+    let opener;
+
+    function setLocation(choice) {
+      const ottawa = choice ? choice === 'ottawa' : drawer.dataset.ottawaAddress === 'true';
+      document.documentElement.toggleAttribute('data-bag-ottawa', ottawa);
+    }
+    setLocation(store.get('localninja.deliveryChoice'));
+
+    function render(html) {
+      if (!html) throw new Error('Missing cart section');
+      const next = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-bag-content]');
+      if (!next) throw new Error('Missing cart content');
+      const scrollTop = content.scrollTop;
+      content.replaceWith(next);
+      content = next;
+      content.scrollTop = scrollTop;
+      ++cartCountRequest;
+      updateCartCount(Number(content.dataset.count));
+    }
+
+    async function refresh() {
+      const url = new URL(drawer.dataset.cartUrl, location.origin);
+      url.searchParams.set('section_id', section);
+      const response = await fetch(url, { cache: 'no-store' });
+      if (!response.ok) throw new Error('Cart unavailable');
+      render(await response.text());
+    }
+
+    function queue(work, message = 'We couldn’t refresh your bag.') {
+      content.inert = true;
+      content.setAttribute('aria-busy', 'true');
+      error.hidden = true;
+      const job = pending.then(work).catch(() => {
+        error.querySelector('[data-bag-message]').textContent = message;
+        error.hidden = false;
+      });
+      pending = job;
+      job.then(() => {
+        if (job !== pending) return;
+        content.inert = false;
+        content.removeAttribute('aria-busy');
+      });
+      return job;
+    }
+
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('[data-bag-open]');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      opener = link;
+      drawer.showModal();
+      closeButton.focus();
+      queue(refresh);
+    });
+
+    drawer.addEventListener('click', async (event) => {
+      if (event.target === drawer || event.target.closest('[data-bag-close]')) {
+        drawer.close();
+        return;
+      }
+      const locationButton = event.target.closest('[data-bag-location]');
+      if (locationButton) {
+        const choice = locationButton.dataset.bagLocation;
+        store.set('localninja.deliveryChoice', choice);
+        setLocation(choice);
+        drawer.querySelector(choice === 'ottawa' ? '[data-bag-location="shipping"]' : '[data-bag-location="ottawa"]').focus();
+        return;
+      }
+      const button = event.target.closest('[data-bag-qty]');
+      if (!button || content.inert) return;
+      const row = button.closest('[data-bag-key]');
+      const key = row.dataset.bagKey;
+      const actionIndex = Array.from(row.querySelectorAll('[data-bag-qty]')).indexOf(button);
+      await queue(async () => {
+        const response = await fetch(root + 'cart/change.js', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ id: key, quantity: Number(button.dataset.bagQty), sections: [section], sections_url: drawer.dataset.cartUrl })
+        });
+        if (!response.ok) {
+          await refresh();
+          throw new Error('Cart update failed');
+        }
+        changed = true;
+        const cart = await response.json();
+        if (cart.sections?.[section]) render(cart.sections[section]);
+        else await refresh();
+      }, 'We couldn’t update that quantity. Check availability or open the cart.');
+      if (drawer.open) {
+        const sameRow = content.querySelector('[data-bag-key="' + CSS.escape(key) + '"]');
+        (sameRow?.querySelectorAll('[data-bag-qty]')[actionIndex] || closeButton).focus({ preventScroll: true });
+      }
+    });
+
+    drawer.addEventListener('close', () => {
+      opener?.focus({ preventScroll: true });
+      if (document.body.classList.contains('template-cart')) {
+        pending.then(() => { if (changed && !drawer.open) location.reload(); });
+      }
+    });
+    document.addEventListener('localninja:cart-added', () => {
+      if (drawer.open) queue(refresh);
+    });
+  }
+
   function closeCardOptions(details) {
     if (details.contains(document.activeElement)) details.querySelector('summary').focus();
     details.open = false;
@@ -412,6 +527,7 @@ document.documentElement.classList.add('js');
           const result = await response.json();
           if (!response.ok) throw new Error(result.description || 'Unable to add this item.');
           showToast('Added to cart');
+          document.dispatchEvent(new Event('localninja:cart-added'));
           if (cardOptions) closeCardOptions(cardOptions);
           refreshCartCount().catch(() => { /* The item is already in the cart. */ });
         } catch (error) {
@@ -704,7 +820,10 @@ document.documentElement.classList.add('js');
     initMarketBanner(root);
   }
 
-  document.addEventListener('DOMContentLoaded', () => init());
+  document.addEventListener('DOMContentLoaded', () => {
+    init();
+    initCartDrawer();
+  });
   document.addEventListener('shopify:section:load', (event) => init(event.target));
   function renamePaymentButton() {
     document

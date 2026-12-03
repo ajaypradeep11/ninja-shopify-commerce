@@ -3500,3 +3500,51 @@ body.magic-mode {
     transform: none;
   }
 }
+
+/* Cart drawer */
+html:has(.bag-drawer[open]) { overflow: hidden; }
+.bag-drawer {
+  position: fixed; inset: 0 0 0 auto; margin: 0; padding: 0;
+  width: min(100%, 450px); height: 100%; height: 100dvh; max-width: 100%; max-height: none;
+  border: 0; background: #fff; color: #181818; overflow: hidden;
+}
+.bag-drawer[open] { display: flex; flex-direction: column; }
+.bag-drawer::backdrop { background: rgb(0 0 0 / 48%); }
+@media (prefers-reduced-motion: no-preference) {
+  .bag-drawer[open] { animation: bag-slide-in 220ms ease-out; }
+  @keyframes bag-slide-in { from { transform: translateX(100%); } }
+}
+.bag-head, .bag-shipping, .bag-footer { padding: 18px clamp(16px, 5vw, 28px); }
+.bag-head, .bag-total, .bag-controls, .bag-scale { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bag-head { border-bottom: 1px solid #e6e6e6; }
+.bag-head h2 { margin: 0; font: 700 24px/1.1 var(--font-display); }
+.bag-close { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; }
+.bag-close svg, .bag-empty svg { width: 24px; height: 24px; }
+.bag-content { display: flex; flex: 1; flex-direction: column; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.bag-shipping { background: #fff9df; }
+.bag-shipping p, .bag-empty p { margin: 0 0 10px; }
+.bag-shipping progress { display: block; width: 100%; height: 7px; overflow: hidden; appearance: none; border: 0; border-radius: 10px; color: #d49c00; background: #e4ddc4; }
+.bag-shipping progress::-webkit-progress-bar { background: #e4ddc4; }
+.bag-shipping progress::-webkit-progress-value { background: #d49c00; }
+.bag-shipping progress::-moz-progress-bar { background: #d49c00; }
+.bag-scale, .bag-meta { font-size: 12px; color: #555; }
+.bag-scale { margin: 5px 0; }
+.bag-shipping__local, html[data-bag-ottawa] .bag-shipping__standard,
+html[data-bag-ottawa] [data-canada-shipping], html[data-bag-ottawa] [data-canada-shipping] + .marquee__separator { display: none; }
+html[data-bag-ottawa] .bag-shipping__local { display: block; }
+.bag-text-button { display: inline-block; background: transparent; padding: 4px 0; font: inherit; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+.bag-items { margin: 0; padding: 0 clamp(16px, 5vw, 28px); list-style: none; flex: 1 0 auto; }
+.bag-item { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; padding: 20px 0; border-bottom: 1px solid #eee; }
+.bag-item img { width: 72px; height: 88px; object-fit: contain; }
+.bag-item__title { font-weight: 650; line-height: 1.3; }
+.bag-meta { margin: 4px 0 8px; }
+.bag-controls { margin: 10px 0 2px; }
+.bag-stepper { display: inline-flex; align-items: center; gap: 4px; border: 1px solid #bbb; }
+.bag-stepper button { width: 32px; min-height: 34px; background: transparent; }
+.bag-footer { margin-top: auto; padding-bottom: max(18px, env(safe-area-inset-bottom)); background: #fff; }
+.bag-footer .button, .bag-empty .button { background: #ffd84d; color: #17161a; }
+.bag-footer > a { margin-top: 6px; }
+.bag-empty { padding: 48px 24px; text-align: center; }
+.bag-empty svg { margin: 0 auto 14px; }
+.bag-error { margin: 12px 20px; color: #982222; }
+.bag-error a { text-decoration: underline; }
