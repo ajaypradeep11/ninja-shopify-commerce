@@ -12,18 +12,18 @@
     "hero": {
       "type": "hero-carousel",
       "blocks": {
-        "slide_2": {
-          "type": "slide",
-          "settings": {
-            "cta_label": "Shop keychains",
-            "cta_link": "shopify://collections/keychain"
-          }
-        },
         "slide_1": {
           "type": "slide",
           "settings": {
             "cta_label": "Shop lamps",
             "cta_link": "shopify://collections/lamp"
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "cta_label": "Shop keychains",
+            "cta_link": "shopify://collections/keychain"
           }
         },
         "slide_3": {
@@ -364,6 +364,20 @@
         "lazy": true
       }
     },
+    "featured_product_rail_f4nxYa": {
+      "type": "featured-product-rail",
+      "custom_css": [
+        ".section-pad {background: #fff !important; color: #17161a; --surface: #fff; --ink: #17161a; --subtle: #f2efe8; padding-top: 8px !important;}"
+      ],
+      "name": "Product rail",
+      "settings": {
+        "heading": "Funko Pop!",
+        "collection": "funko",
+        "link_label": "Shop all",
+        "show_vendor": false,
+        "products_to_show": 24
+      }
+    },
     "best_sellers": {
       "type": "featured-product-rail",
       "custom_css": [
@@ -625,6 +639,7 @@
     "divider_1",
     "collection_tiles",
     "ss_hangrail_showcase_H3Uppf",
+    "featured_product_rail_f4nxYa",
     "best_sellers",
     "featured_product_rail_HkJagM",
     "brand_marquee",
