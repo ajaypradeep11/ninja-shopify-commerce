@@ -477,6 +477,31 @@ h1 {
   white-space: nowrap;
 }
 
+.wordmark__mascot {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.wordmark__beanie {
+  position: absolute;
+  top: -9%;
+  left: 7%;
+  width: 76%;
+  height: auto;
+  pointer-events: none;
+  transform: rotate(-5deg);
+  transform-origin: 40% 83%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark__beanie { animation: beanie-sway 5.6s ease-in-out infinite alternate; }
+  @keyframes beanie-sway {
+    from { transform: rotate(-7deg); }
+    to { transform: rotate(1deg); }
+  }
+}
+
 .wordmark__logo {
   width: 56px;
   height: 56px;

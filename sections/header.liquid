@@ -81,24 +81,35 @@
             href="{{ routes.root_url }}"
             aria-label="{{ shop.name }} home"
           >
-            {%- if settings.logo != blank -%}
-              {{
-                settings.logo
-                | image_url: width: 128
-                | image_tag:
-                  class: 'wordmark__logo',
-                  widths: '80, 112, 128',
-                  alt: ''
-              }}
-            {%- else -%}
-              <img
-                class="wordmark__logo"
-                src="{{ 'logo-animated.svg' | asset_url }}"
-                width="64"
-                height="64"
-                alt=""
-              >
-            {%- endif -%}
+            <span class="wordmark__mascot">
+              {%- if settings.logo != blank -%}
+                {{
+                  settings.logo
+                  | image_url: width: 128
+                  | image_tag:
+                    class: 'wordmark__logo',
+                    widths: '80, 112, 128',
+                    alt: ''
+                }}
+              {%- else -%}
+                <img
+                  class="wordmark__logo"
+                  src="{{ 'logo-animated.svg' | asset_url }}"
+                  width="64"
+                  height="64"
+                  alt=""
+                >
+              {%- endif -%}
+              <svg class="wordmark__beanie" viewBox="0 0 64 40" aria-hidden="true" focusable="false">
+                <g stroke="#261b20" stroke-width="1.8" stroke-linejoin="round">
+                  <path fill="#cf263e" d="M6 30C8 18 13 8 26 6c11-2 19 1 27 6l4 7-8 3-6-6 5 11Z"/>
+                  <path fill="#a81731" stroke="none" d="M34 10c6 1 13 5 15 11l-6-5 5 11-9 1c1-8-1-14-5-18Z"/>
+                  <path fill="#fff5e5" d="M5 26q21-7 43-2 3 1 2 4l-1 5q0 2-3 2-20-4-39 3-3 1-4-2l-1-6q0-3 3-4Z"/>
+                  <path fill="#fff9ed" d="M52 17q1-4 5-2 4-1 5 3 3 2 0 5 0 4-4 4-3 2-5-1-5 0-4-4-2-3 3-5Z"/>
+                </g>
+                <path d="m10 29 1 4m6-6 1 4m6-5 .5 4m6-4 .5 4m6-4v4m6-3v4" stroke="#d7bcaa" stroke-width="1.5" fill="none"/>
+              </svg>
+            </span>
 
             <span class="wordmark__text">
               {{ settings.wordmark_base }}
