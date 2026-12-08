@@ -485,20 +485,25 @@ h1 {
 
 .wordmark__beanie {
   position: absolute;
-  top: -9%;
-  left: 7%;
-  width: 76%;
+  top: calc(-25.28% + 2px);
+  left: calc(2.72% - 1px);
+  width: 116%;
+  max-width: none;
   height: auto;
   pointer-events: none;
-  transform: rotate(-5deg);
-  transform-origin: 40% 83%;
+  transform-origin: 50% 75%;
+  transform: rotate(23deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .wordmark__beanie { animation: beanie-sway 5.6s ease-in-out infinite alternate; }
+  .wordmark__beanie-crown {
+    transform-origin: 50% 72%;
+    animation: beanie-sway 5.6s ease-in-out infinite alternate;
+  }
+
   @keyframes beanie-sway {
-    from { transform: rotate(-7deg); }
-    to { transform: rotate(1deg); }
+    from { transform: rotate(-3deg); }
+    to { transform: rotate(2deg); }
   }
 }
 

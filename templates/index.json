@@ -15,8 +15,8 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "cta_label": "Shop lamps",
-            "cta_link": "shopify://collections/lamp"
+            "cta_label": "Shop keystrap bundles",
+            "cta_link": "shopify://collections/keychain"
           }
         },
         "slide_2": {
@@ -48,8 +48,8 @@
         "label": "",
         "heading": "Your Fandom. Your World.",
         "text": "In-stock lamps, apparel and collectibles dispatched within 48 hours from Ottawa.",
-        "primary_label": "Shop anime lamps",
-        "primary_link": "shopify://collections/lamp",
+        "primary_label": "Shop keystrap bundles",
+        "primary_link": "shopify://collections/keychain",
         "secondary_label": "Shop all",
         "secondary_link": "shopify://collections/all"
       }
