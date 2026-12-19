@@ -15,22 +15,22 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "cta_label": "Shop keystrap bundles",
-            "cta_link": "shopify://collections/keychain"
+            "cta_label": "Shop hoodies & tees",
+            "cta_link": "shopify://collections/tshirt"
           }
         },
         "slide_2": {
           "type": "slide",
           "settings": {
-            "cta_label": "Shop keychains",
-            "cta_link": "shopify://collections/keychain"
+            "cta_label": "Shop Funko Pop!",
+            "cta_link": "shopify://collections/funko"
           }
         },
         "slide_3": {
           "type": "slide",
           "settings": {
-            "cta_label": "Shop apparel & figures",
-            "cta_link": "shopify://collections/all"
+            "cta_label": "Shop keychains",
+            "cta_link": "shopify://collections/keychain"
           }
         }
       },
@@ -48,8 +48,8 @@
         "label": "",
         "heading": "Your Fandom. Your World.",
         "text": "In-stock lamps, apparel and collectibles dispatched within 48 hours from Ottawa.",
-        "primary_label": "Shop keystrap bundles",
-        "primary_link": "shopify://collections/keychain",
+        "primary_label": "Shop hoodies & tees",
+        "primary_link": "shopify://collections/tshirt",
         "secondary_label": "Shop all",
         "secondary_link": "shopify://collections/all"
       }

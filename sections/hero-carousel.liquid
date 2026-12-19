@@ -1,96 +1,70 @@
-{%- assign all_products_sorted = routes.all_products_collection_url | append: '?sort_by=best-selling' -%}
-<section class="hero-shell" data-magic-mode="{{ section.settings.magic_mode }}">
+{%- liquid
+  assign all_products_sorted = routes.all_products_collection_url | append: '?sort_by=best-selling'
+  assign slide_count = section.blocks.size
+  if slide_count == 0
+    assign slide_count = 3
+  endif
+  assign use_catalog_layout = true
+  for slide in section.blocks
+    if slide.settings.image != blank
+      assign use_catalog_layout = false
+      break
+    endif
+  endfor
+-%}
+<section class="hero-shell{% if use_catalog_layout %} hero-shell--catalog{% endif %}" data-magic-mode="{{ section.settings.magic_mode }}">
   <div class="hero" data-hero>
     <div class="hero__media">
-      {%- liquid
-        assign cta_json = ''
-        assign first_cta_label = ''
-        assign first_cta_link = ''
-      -%}
-      {%- if section.blocks.size > 0 -%}
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign cta_label = block.settings.cta_label
-            if cta_label == blank
-              if forloop.index == 1
-                assign cta_label = 'Shop keystrap bundles'
-              elsif forloop.index == 2
-                assign cta_label = 'Shop keychains'
-              elsif forloop.index == 3
-                assign cta_label = 'Shop apparel & figures'
-              else
-                assign cta_label = section.settings.primary_label | default: 'Shop all'
-              endif
-            endif
-            assign cta_link = block.settings.cta_link
-            if cta_link == blank
-              if forloop.index <= 2
-                if collections['keychain'] != blank
-                  assign cta_link = collections['keychain'].url
-                endif
-              elsif forloop.index == 3
-                assign cta_link = all_products_sorted
-              else
-                assign cta_link = section.settings.primary_link
-              endif
-            endif
-            if cta_link == blank
-              assign cta_link = all_products_sorted
-            endif
-            if forloop.first
-              assign first_cta_label = cta_label
-              assign first_cta_link = cta_link
-            endif
-            assign label_json = cta_label | json
-            assign link_json = cta_link | json
-            assign entry = '{"label":' | append: label_json | append: ',"href":' | append: link_json | append: '}'
-            if forloop.first
-              assign cta_json = entry
-            else
-              assign cta_json = cta_json | append: ',' | append: entry
-            endif
-          -%}
-          {%- if block.settings.image != blank -%}
-            {%- assign slide_class = 'hero__slide' -%}
-            {%- if forloop.first -%}{%- assign slide_class = 'hero__slide is-active' -%}{%- endif -%}
-            {{ block.settings.image | image_url: width: 3200 | image_tag:
-              class: slide_class,
-              loading: 'eager',
-              widths: '750, 1200, 1800, 2400, 3200',
-              sizes: '100vw',
-              alt: block.settings.image.alt
-            }}
-          {%- elsif forloop.index == 1 -%}
-            <img class="hero__slide is-active" src="{{ 'hero-keystrap-bundles.webp' | asset_url }}" width="3200" height="1344" alt="Seven anime keystrap bundles with matching charms on a white background" fetchpriority="high">
-          {%- elsif forloop.index == 2 -%}
-            <img class="hero__slide" src="{{ 'hero-keychains.webp' | asset_url }}" width="3200" height="1344" alt="Anime character keychains scattered on a white background" loading="lazy" decoding="async">
-          {%- elsif forloop.index == 3 -%}
-            <img class="hero__slide" src="{{ 'hero-apparel-figures.webp' | asset_url }}" width="3200" height="1344" alt="Anime apparel and collectible figures on a white background" loading="lazy" decoding="async">
-          {%- else -%}
-            <div class="hero__slide hero__placeholder"></div>
-          {%- endif -%}
-        {%- endfor -%}
-      {%- else -%}
+      {%- assign cta_json = '' -%}
+      {%- for index in (1..slide_count) -%}
         {%- liquid
-          assign first_cta_label = 'Shop keystrap bundles'
-          assign first_cta_link = all_products_sorted
-          if collections['keychain'] != blank
-            assign first_cta_link = collections['keychain'].url
+          assign block = section.blocks[forloop.index0]
+          case index
+            when 1
+              assign default_label = 'Shop hoodies & tees'
+              assign default_link = collections['tshirt'].url
+            when 2
+              assign default_label = 'Shop Funko Pop!'
+              assign default_link = collections['funko'].url
+            when 3
+              assign default_label = 'Shop keychains'
+              assign default_link = collections['keychain'].url
+            else
+              assign default_label = section.settings.primary_label | default: 'Shop all'
+              assign default_link = section.settings.primary_link
+          endcase
+          assign cta_label = block.settings.cta_label | default: default_label
+          assign cta_link = block.settings.cta_link | default: default_link | default: all_products_sorted
+          if forloop.first
+            assign first_cta_label = cta_label
+            assign first_cta_link = cta_link
+          else
+            assign cta_json = cta_json | append: ','
           endif
-          assign second_label = 'Shop keychains'
-          assign second_link = all_products_sorted
-          if collections['keychain'] != blank
-            assign second_link = collections['keychain'].url
-          endif
-          assign first_link_json = first_cta_link | json
-          assign second_label_json = second_label | json
-          assign second_link_json = second_link | json
-          assign first_label_json = first_cta_label | json
-          assign cta_json = '{"label":' | append: first_label_json | append: ',"href":' | append: first_link_json | append: '},{"label":' | append: second_label_json | append: ',"href":' | append: second_link_json | append: '}'
+          assign label_json = cta_label | json
+          assign link_json = cta_link | json
+          assign cta_json = cta_json | append: '{"label":' | append: label_json | append: ',"href":' | append: link_json | append: '}'
         -%}
-        <img class="hero__slide is-active" src="{{ 'hero-keystrap-bundles.webp' | asset_url }}" width="3200" height="1344" alt="Seven anime keystrap bundles with matching charms on a white background" fetchpriority="high">
-        <img class="hero__slide" src="{{ 'hero-keychains.webp' | asset_url }}" width="3200" height="1344" alt="Anime character keychains scattered on a white background" loading="lazy" decoding="async">
-      {%- endif -%}
+        {%- if block.settings.image != blank -%}
+          {%- assign slide_class = 'hero__slide' -%}
+          {%- if forloop.first -%}{%- assign slide_class = 'hero__slide is-active' -%}{%- endif -%}
+          {{ block.settings.image | image_url: width: 3200 | image_tag:
+            class: slide_class,
+            loading: 'eager',
+            widths: '750, 1200, 1800, 2400, 3200',
+            sizes: '100vw',
+            alt: block.settings.image.alt
+          }}
+        {%- elsif index == 1 -%}
+          <img class="hero__slide is-active" src="{{ 'hero-hoodies-and-tees-white.webp' | asset_url }}" width="3200" height="1344" alt="Giyu and Shinobu hoodies surrounded by four anime graphic T-shirts" fetchpriority="high">
+        {%- elsif index == 2 -%}
+          <img class="hero__slide" src="{{ 'hero-funko-pop-white.webp' | asset_url }}" width="3200" height="1344" alt="Boxed Ryomen Sukuna and Stephen Curry surrounded by Funko Pop! figures" loading="lazy" decoding="async">
+        {%- elsif index == 3 -%}
+          <img class="hero__slide" src="{{ 'hero-keychains-white.webp' | asset_url }}" width="3200" height="1344" alt="Anime keychains and keystraps featuring Goku, Gojo, Itachi and more" loading="lazy" decoding="async">
+        {%- else -%}
+          <div class="hero__slide hero__placeholder"></div>
+        {%- endif -%}
+      {%- endfor -%}
       <script type="application/json" data-hero-ctas>[{{ cta_json }}]</script>
       {%- if section.settings.label != blank -%}
         <p class="hero__media-label">{{ section.settings.label }}</p>
@@ -117,8 +91,6 @@
       </div>
     </div>
 
-    {%- assign slide_count = section.blocks.size -%}
-    {%- if slide_count == 0 -%}{%- assign slide_count = 2 -%}{%- endif -%}
     {%- if slide_count > 1 -%}
       <div class="hero__dots" aria-label="Choose hero slide">
         {%- for index in (1..slide_count) -%}
@@ -206,7 +178,7 @@
           "type": "text",
           "id": "cta_label",
           "label": "Button label",
-          "info": "Shown on the main hero button while this slide is active. Defaults: slide 1 \"Shop keystrap bundles\", slide 2 \"Shop keychains\", slide 3 \"Shop apparel & figures\", later slides use the section's primary button label."
+          "info": "Defaults to Shop hoodies & tees, Shop Funko Pop!, then Shop keychains. Later slides use the primary button label."
         },
         {
           "type": "url",
@@ -219,7 +191,7 @@
   "presets": [
     {
       "name": "LocalNinja hero",
-      "blocks": [{ "type": "slide" }, { "type": "slide" }]
+      "blocks": [{ "type": "slide" }, { "type": "slide" }, { "type": "slide" }]
     }
   ]
 }

@@ -843,6 +843,109 @@ h1 {
   background: var(--brand);
 }
 
+/* The catalog artwork has products all the way to the edges. */
+.hero-shell--catalog .hero {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  background: #0f0f0f;
+}
+
+.hero-shell--catalog .hero__media {
+  position: relative;
+  aspect-ratio: 3200 / 1344;
+  background: #fff;
+}
+
+.hero-shell--catalog .hero__scrim,
+.hero-shell--catalog .hero__shop-all,
+.hero-shell--catalog .hero__media-label {
+  display: none;
+}
+
+.hero-shell--catalog .hero__dots {
+  position: static;
+  order: 1;
+  align-self: center;
+  gap: 0;
+}
+
+.hero-shell--catalog .hero__dot {
+  width: 30px;
+  height: 30px;
+  border: 11px solid transparent;
+  background-clip: content-box;
+}
+
+.hero-shell--catalog .hero__content {
+  position: relative;
+  order: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+  padding-bottom: 20px;
+}
+
+.hero-shell--catalog .hero__copy {
+  display: contents;
+  text-align: inherit;
+}
+
+.hero-shell--catalog .hero__location,
+.hero-shell--catalog .hero__copy > p {
+  grid-column: 1;
+  margin: 0;
+  max-width: none;
+  font-size: 13px;
+}
+
+.hero-shell--catalog .hero__copy h1 {
+  grid-column: 1;
+  margin: 0;
+  font-size: clamp(20px, 2.2vw, 36px);
+  white-space: normal;
+}
+
+.hero-shell--catalog .hero__actions {
+  display: flex;
+  grid-column: 2;
+  grid-row: 1 / span 4;
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .template-index .hero-shell--catalog {
+    padding-top: calc(var(--notch-space) + 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-shell--catalog .hero__content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 0 12px 14px;
+  }
+
+  .hero-shell--catalog .hero__location {
+    font-size: 11px;
+  }
+
+  .hero-shell--catalog .hero__actions {
+    grid-area: auto;
+    margin-top: 8px;
+    gap: 8px;
+  }
+
+  .hero-shell--catalog .hero__actions .button {
+    flex: 1 1 auto;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
+
 /* Shared sections */
 .section-pad {
   padding-block: clamp(56px, 7vw, 96px);
