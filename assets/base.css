@@ -915,12 +915,6 @@ h1 {
   margin: 0;
 }
 
-@media (min-width: 768px) {
-  .template-index .hero-shell--catalog {
-    padding-top: calc(var(--notch-space) + 12px);
-  }
-}
-
 @media (max-width: 767px) {
   .hero-shell--catalog .hero__content {
     grid-template-columns: 1fr;

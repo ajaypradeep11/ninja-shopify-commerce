@@ -21,11 +21,11 @@
           assign block = section.blocks[forloop.index0]
           case index
             when 1
-              assign default_label = 'Shop hoodies & tees'
-              assign default_link = collections['tshirt'].url
-            when 2
               assign default_label = 'Shop Funko Pop!'
               assign default_link = collections['funko'].url
+            when 2
+              assign default_label = 'Shop hoodies & tees'
+              assign default_link = collections['tshirt'].url
             when 3
               assign default_label = 'Shop keychains'
               assign default_link = collections['keychain'].url
@@ -56,11 +56,11 @@
             alt: block.settings.image.alt
           }}
         {%- elsif index == 1 -%}
-          <img class="hero__slide is-active" src="{{ 'hero-hoodies-and-tees-white.webp' | asset_url }}" width="3200" height="1344" alt="Giyu and Shinobu hoodies surrounded by four anime graphic T-shirts" fetchpriority="high">
+          <img class="hero__slide is-active" src="{{ 'hero-funko-pop-white.webp' | asset_url }}" width="3200" height="1344" alt="Boxed Ryomen Sukuna and Stephen Curry surrounded by Funko Pop! figures" fetchpriority="high">
         {%- elsif index == 2 -%}
-          <img class="hero__slide" src="{{ 'hero-funko-pop-white.webp' | asset_url }}" width="3200" height="1344" alt="Boxed Ryomen Sukuna and Stephen Curry surrounded by Funko Pop! figures" loading="lazy" decoding="async">
+          <img class="hero__slide" src="{{ 'hero-hoodies-and-tees-white.webp' | asset_url }}" width="3200" height="1344" alt="Giyu and Shinobu hoodies surrounded by four anime graphic T-shirts" loading="lazy" decoding="async">
         {%- elsif index == 3 -%}
-          <img class="hero__slide" src="{{ 'hero-keychains-white.webp' | asset_url }}" width="3200" height="1344" alt="Anime keychains and keystraps featuring Goku, Gojo, Itachi and more" loading="lazy" decoding="async">
+          <img class="hero__slide" src="{{ 'hero-keychains.webp' | asset_url }}" width="3200" height="1344" alt="Anime character keychains scattered on a white background" loading="lazy" decoding="async">
         {%- else -%}
           <div class="hero__slide hero__placeholder"></div>
         {%- endif -%}
@@ -178,7 +178,7 @@
           "type": "text",
           "id": "cta_label",
           "label": "Button label",
-          "info": "Defaults to Shop hoodies & tees, Shop Funko Pop!, then Shop keychains. Later slides use the primary button label."
+          "info": "Defaults to Shop Funko Pop!, Shop hoodies & tees, then Shop keychains. Later slides use the primary button label."
         },
         {
           "type": "url",
