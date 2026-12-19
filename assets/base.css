@@ -843,6 +843,10 @@ h1 {
   background: var(--brand);
 }
 
+.hero-shell--catalog .hero__slide {
+  object-position: center -5px;
+}
+
 .hero-shell--catalog .hero__dots {
   inset: auto 0 6px;
   justify-content: center;
@@ -866,10 +870,6 @@ h1 {
     /* Allow for the announcement bar and the hero's outer spacing. */
     max-height: calc(100svh - 60px);
     background: #fff;
-  }
-
-  .hero-shell--catalog .hero__slide {
-    object-position: center top;
   }
 
   .hero-shell--catalog .hero__scrim {
