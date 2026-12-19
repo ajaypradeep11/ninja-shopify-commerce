@@ -843,31 +843,9 @@ h1 {
   background: var(--brand);
 }
 
-/* The catalog artwork has products all the way to the edges. */
-.hero-shell--catalog .hero {
-  display: flex;
-  flex-direction: column;
-  height: auto;
-  min-height: 0;
-  background: #0f0f0f;
-}
-
-.hero-shell--catalog .hero__media {
-  position: relative;
-  aspect-ratio: 3200 / 1344;
-  background: #fff;
-}
-
-.hero-shell--catalog .hero__scrim,
-.hero-shell--catalog .hero__shop-all,
-.hero-shell--catalog .hero__media-label {
-  display: none;
-}
-
 .hero-shell--catalog .hero__dots {
-  position: static;
-  order: 1;
-  align-self: center;
+  inset: auto 0 6px;
+  justify-content: center;
   gap: 0;
 }
 
@@ -878,56 +856,72 @@ h1 {
   background-clip: content-box;
 }
 
-.hero-shell--catalog .hero__content {
-  position: relative;
-  order: 2;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 4px 16px;
-  padding-bottom: 20px;
-}
+/* Keep the desktop overlay in view, even on ultrawide displays. */
+@media (min-width: 768px) {
+  .hero-shell--catalog .hero {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3200 / 1344;
+    min-height: min(430px, 88vh);
+    /* Allow for the announcement bar and the hero's outer spacing. */
+    max-height: calc(100svh - 60px);
+    background: #fff;
+  }
 
-.hero-shell--catalog .hero__copy {
-  display: contents;
-  text-align: inherit;
-}
+  .hero-shell--catalog .hero__slide {
+    object-position: center top;
+  }
 
-.hero-shell--catalog .hero__location,
-.hero-shell--catalog .hero__copy > p {
-  grid-column: 1;
-  margin: 0;
-  max-width: none;
-  font-size: 13px;
-}
-
-.hero-shell--catalog .hero__copy h1 {
-  grid-column: 1;
-  margin: 0;
-  font-size: clamp(20px, 2.2vw, 36px);
-  white-space: normal;
-}
-
-.hero-shell--catalog .hero__actions {
-  display: flex;
-  grid-column: 2;
-  grid-row: 1 / span 4;
-  margin: 0;
+  .hero-shell--catalog .hero__scrim {
+    background: linear-gradient(to top, rgb(0 0 0 / 85%), rgb(0 0 0 / 64%) 210px, transparent 380px);
+  }
 }
 
 @media (max-width: 767px) {
+  .hero-shell--catalog .hero {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero-shell--catalog .hero__media {
+    aspect-ratio: 3200 / 1344;
+    background: #fff;
+  }
+
+  .hero-shell--catalog .hero__shop-all,
+  .hero-shell--catalog .hero__media-label {
+    display: none;
+  }
+
+  .hero-shell--catalog .hero__dots {
+    position: static;
+  }
+
   .hero-shell--catalog .hero__content {
+    order: 1;
+    display: grid;
     grid-template-columns: 1fr;
+    gap: 4px;
     text-align: center;
     padding: 0 12px 14px;
   }
 
+  .hero-shell--catalog .hero__copy {
+    display: contents;
+    text-align: inherit;
+  }
+
   .hero-shell--catalog .hero__location {
+    margin: 0;
     font-size: 11px;
   }
 
+  .hero-shell--catalog .hero__copy h1 {
+    font-size: 20px;
+  }
+
   .hero-shell--catalog .hero__actions {
-    grid-area: auto;
+    display: flex;
     margin-top: 8px;
     gap: 8px;
   }
