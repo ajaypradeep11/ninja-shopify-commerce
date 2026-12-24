@@ -883,7 +883,7 @@ h1 {
 /* Keep the lit artwork clear of the floating header and shopping links. */
 @media (min-width: 768px) and (pointer: fine), (min-width: 1025px) {
   .hero-shell--catalog .hero__slide--lights {
-    padding-block: max(0px, 90px - 4vw) max(0px, 132px - 4.5vw);
+    padding-block: max(0px, 86px - 3.6vw) max(0px, 122px - 2.8vw);
   }
 
   .hero-shell--catalog .hero__scrim,
@@ -959,6 +959,19 @@ h1 {
   .hero-shell--catalog .hero__slide {
     object-fit: cover;
     object-position: center;
+  }
+
+  .hero-shell--catalog .hero__slide--lights {
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__scrim {
+    background: none;
+  }
+
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__actions {
+    grid-template-columns: min(36vw, 146px) min(22vw, 86px);
   }
 
   .hero-shell--catalog .hero__sale {
@@ -1071,6 +1084,24 @@ h1 {
   }
 }
 
+/* Use the space beside the wide lighting artwork for the links on short screens. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) and (max-width: 1024px) {
+  .hero-shell--catalog .hero__slide--lights {
+    padding-right: 144px;
+    object-position: center;
+  }
+
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__content {
+    bottom: 50%;
+    transform: translateY(50%);
+  }
+
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__actions {
+    grid-template-columns: 120px;
+    justify-content: end;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1024px) and (pointer: coarse) {
   .hero-shell--catalog {
     padding-top: calc(var(--notch-space) + 24px);
@@ -1088,7 +1119,7 @@ h1 {
     height: 42vw;
   }
 
-  .hero-shell--catalog .hero__slide {
+  .hero-shell--catalog .hero__slide:not(.hero__slide--lights) {
     object-fit: contain;
     transform: scale(1.12);
   }
