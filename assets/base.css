@@ -957,13 +957,19 @@ h1 {
   }
 
   .hero-shell--catalog .hero__slide {
-    object-fit: contain;
+    /* Fill the banner while keeping the focal products above the buttons. */
+    object-fit: cover;
     object-position: center;
-    padding-bottom: 72px;
+    padding-bottom: 52px;
+  }
+
+  /* The taller lighting composition has a fourth row above the controls. */
+  .hero-shell--catalog .hero__slide--lights {
+    padding-bottom: 66px;
   }
 
   .hero-shell--catalog .hero__sale {
-    top: calc(50% - 36px);
+    top: calc(50% - 26px);
     left: 50%;
     font-size: clamp(16px, 5.2vw, 38px);
   }
@@ -1085,6 +1091,8 @@ h1 {
   }
 
   .hero-shell--catalog .hero__slide {
+    object-fit: contain;
+    transform: scale(1.12);
     padding-bottom: 0;
   }
 
