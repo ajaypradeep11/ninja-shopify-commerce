@@ -24,8 +24,8 @@
               assign default_label = 'Shop Funko Pop!'
               assign default_link = collections['funko'].url
             when 2
-              assign default_label = 'Shop hoodies & tees'
-              assign default_link = collections['tshirt'].url
+              assign default_label = 'Shop lights'
+              assign default_link = collections['lamp'].url
             when 3
               assign default_label = 'Shop keychains'
               assign default_link = collections['keychain'].url
@@ -58,7 +58,11 @@
         {%- elsif index == 1 -%}
           <img class="hero__slide is-active" src="{{ 'hero-funko-pop-white.webp' | asset_url }}" width="3200" height="1344" alt="Boxed Ryomen Sukuna and Stephen Curry surrounded by Funko Pop! figures" fetchpriority="high">
         {%- elsif index == 2 -%}
-          <img class="hero__slide" src="{{ 'hero-hoodies-and-tees-white.webp' | asset_url }}" width="3200" height="1344" alt="Giyu and Shinobu hoodies surrounded by four anime graphic T-shirts" loading="lazy" decoding="async">
+          <picture>
+            <source media="(pointer: coarse) and (min-width: 640px) and (max-height: 540px)" srcset="{{ 'hero-lights.webp' | asset_url }}">
+            <source media="(max-width: 767px), (pointer: coarse) and (max-width: 1024px)" srcset="{{ 'hero-lights-mobile.webp' | asset_url }}" width="2160" height="1350">
+            <img class="hero__slide hero__slide--lights" src="{{ 'hero-lights.webp' | asset_url }}" width="3200" height="1344" alt="Sukuna and Sung Jinwoo light boxes above Shadow Igris, surrounded by Gojo and glowing character lamps" loading="lazy" decoding="async">
+          </picture>
         {%- elsif index == 3 -%}
           <img class="hero__slide" src="{{ 'hero-keychains.webp' | asset_url }}" width="3200" height="1344" alt="Anime character keychains scattered on a white background" loading="lazy" decoding="async">
           <a class="hero__sale boxing-day-sign" href="{{ collections['sale'].url }}">{{ 'header.sale_link' | t }}</a>
@@ -179,7 +183,7 @@
           "type": "text",
           "id": "cta_label",
           "label": "Button label",
-          "info": "Defaults to Shop Funko Pop!, Shop hoodies & tees, then Shop keychains. Later slides use the primary button label."
+          "info": "Defaults to Shop Funko Pop!, Shop lights, then Shop keychains. Later slides use the primary button label."
         },
         {
           "type": "url",

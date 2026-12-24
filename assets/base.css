@@ -874,6 +874,30 @@ h1 {
   object-position: center -5px;
 }
 
+.hero-shell--catalog .hero__slide--lights {
+  object-fit: contain;
+  object-position: center;
+  background: #000;
+}
+
+/* Keep the lit artwork clear of the floating header and shopping links. */
+@media (min-width: 768px) and (pointer: fine), (min-width: 1025px) {
+  .hero-shell--catalog .hero__slide--lights {
+    padding-block: max(0px, 90px - 4vw) max(0px, 132px - 4.5vw);
+  }
+
+  .hero-shell--catalog .hero__scrim,
+  .hero-shell--catalog .hero__copy > :not(.hero__actions) {
+    transition: opacity 0.5s ease-in-out;
+  }
+
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__scrim,
+  .hero-shell--catalog .hero:has(.hero__slide--lights.is-active) .hero__copy > :not(.hero__actions) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
 .hero-shell--catalog .hero__dots {
   inset: auto 0 6px;
   justify-content: center;
