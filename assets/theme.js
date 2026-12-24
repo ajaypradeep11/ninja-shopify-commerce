@@ -135,7 +135,7 @@ document.documentElement.classList.add('js');
         window.clearInterval(timer);
         timer = window.setInterval(() => {
           if (!hero.querySelector('.hero__sale:is(:hover, :focus)')) select(active + 1);
-        }, 4000);
+        }, 10000);
       };
 
       dots.forEach((dot, index) => dot.addEventListener('click', () => {
