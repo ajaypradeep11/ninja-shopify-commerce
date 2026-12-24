@@ -2,6 +2,10 @@
   <div class="section-heading"><h1>{{ section.settings.heading }}</h1></div>
   <div class="collection-tiles">
     {%- for collection in collections -%}
+      {%- if collection.handle == 'sale' -%}
+        {% render 'boxing-day-tile', sale_collection: collection, image: collection.featured_image %}
+        {%- continue -%}
+      {%- endif -%}
       {%- unless collection.handle == 'frontpage' -%}
         <a class="collection-tile{% if collection.featured_image == blank %} collection-tile--text{% endif %}" href="{{ collection.url }}">
           {%- if collection.featured_image != blank -%}

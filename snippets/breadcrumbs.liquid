@@ -1,6 +1,10 @@
 {%- liquid
   assign page_type = template.name | split: '/' | last
   assign current_title = page_title
+  assign collection_title = collection.title
+  if collection.handle == 'sale'
+    assign collection_title = 'header.sale_link' | t
+  endif
   assign position = 2
 -%}
 {%- unless page_type == 'index' or page_type == 'password' -%}
@@ -12,7 +16,7 @@
           {% render 'breadcrumb-item', title: 'Shop', url: routes.all_products_collection_url, position: position %}
           {%- assign position = position | plus: 1 -%}
           {%- if collection != blank and collection.handle != 'all' -%}
-            {% render 'breadcrumb-item', title: collection.title, url: collection.url, position: position %}
+            {% render 'breadcrumb-item', title: collection_title, url: collection.url, position: position %}
             {%- assign position = position | plus: 1 -%}
           {%- endif -%}
           {%- assign current_title = product.title -%}
@@ -20,7 +24,7 @@
           {%- if collection.handle != 'all' -%}
             {% render 'breadcrumb-item', title: 'Shop', url: routes.all_products_collection_url, position: position %}
             {%- assign position = position | plus: 1 -%}
-            {%- assign current_title = collection.title -%}
+            {%- assign current_title = collection_title -%}
           {%- else -%}
             {%- assign current_title = 'Shop' -%}
           {%- endif -%}

@@ -3,7 +3,7 @@
     <div class="container-wide catalog-header catalog-header--row">
       <div class="catalog-header__bar">
         <div class="catalog-header__main">
-          <h1>{{ collection.title }}</h1>
+          <h1>{% if collection.handle == 'sale' %}{{ 'header.sale_link' | t }}{% else %}{{ collection.title }}{% endif %}</h1>
           <p class="eyebrow catalog-header__count">
             {{ collection.products_count }}
             {%- if collection.products_count == 1 %} product{% else %} products{% endif %}

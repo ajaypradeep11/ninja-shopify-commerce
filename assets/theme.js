@@ -133,7 +133,9 @@ document.documentElement.classList.add('js');
       const start = () => {
         if (reducedMotion.matches) return;
         window.clearInterval(timer);
-        timer = window.setInterval(() => select(active + 1), 4000);
+        timer = window.setInterval(() => {
+          if (!hero.querySelector('.hero__sale:is(:hover, :focus)')) select(active + 1);
+        }, 4000);
       };
 
       dots.forEach((dot, index) => dot.addEventListener('click', () => {

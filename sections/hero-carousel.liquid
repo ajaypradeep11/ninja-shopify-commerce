@@ -61,6 +61,7 @@
           <img class="hero__slide" src="{{ 'hero-hoodies-and-tees-white.webp' | asset_url }}" width="3200" height="1344" alt="Giyu and Shinobu hoodies surrounded by four anime graphic T-shirts" loading="lazy" decoding="async">
         {%- elsif index == 3 -%}
           <img class="hero__slide" src="{{ 'hero-keychains.webp' | asset_url }}" width="3200" height="1344" alt="Anime character keychains scattered on a white background" loading="lazy" decoding="async">
+          <a class="hero__sale boxing-day-sign" href="{{ collections['sale'].url }}">{{ 'header.sale_link' | t }}</a>
         {%- else -%}
           <div class="hero__slide hero__placeholder"></div>
         {%- endif -%}

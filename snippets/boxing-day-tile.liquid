@@ -1,0 +1,11 @@
+<a class="collection-tile collection-tile--boxing" href="{{ sale_collection.url }}" {{ block.shopify_attributes }}>
+  <span class="collection-tile__media" aria-hidden="true">
+    {%- if image != blank -%}
+      {{ image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '320, 480, 700, 900', sizes: '(max-width: 500px) 42vw, 260px', alt: '' }}
+    {%- endif -%}
+    <span class="boxing-day-sign">Boxing Day <strong>Sale</strong></span>
+  </span>
+  <span class="collection-tile__footer">
+    <span class="collection-tile__title">{{ 'header.sale_link' | t }}</span>
+  </span>
+</a>

@@ -29,6 +29,10 @@
           assign tile_image = tile_collection.products.first.featured_image
         endif
       -%}
+      {%- if tile_collection.handle == 'sale' -%}
+        {% render 'boxing-day-tile', sale_collection: tile_collection, image: tile_image, block: block %}
+        {%- continue -%}
+      {%- endif -%}
       <a class="collection-tile{% if tile_collection.handle == 'halloween' %} collection-tile--halloween{% endif %}" href="{{ tile_collection.url | default: all_products_sorted }}" {{ block.shopify_attributes }}>
         <span class="collection-tile__media">
           {%- if tile_image != blank -%}
