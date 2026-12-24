@@ -1,0 +1,38 @@
+{%- comment -%}
+  Return source indexes so each product keeps its collection order within
+  its group and each hanger keeps its own images and editor attributes.
+{%- endcomment -%}
+{%- liquid
+  assign sale = ''
+  assign regular = ''
+  assign sold_out = ''
+  for item in items
+    assign candidate = item
+    if from_blocks
+      if item.type != 'product'
+        continue
+      endif
+      assign candidate = item.settings.product
+    endif
+
+    if candidate.available
+      assign on_sale = false
+      if candidate.compare_at_price_max > candidate.price
+        for variant in candidate.variants
+          if variant.available and variant.compare_at_price > variant.price
+            assign on_sale = true
+            break
+          endif
+        endfor
+      endif
+      if on_sale
+        assign sale = sale | append: forloop.index0 | append: ','
+      else
+        assign regular = regular | append: forloop.index0 | append: ','
+      endif
+    else
+      assign sold_out = sold_out | append: forloop.index0 | append: ','
+    endif
+  endfor
+  echo sale | append: regular | append: sold_out
+-%}

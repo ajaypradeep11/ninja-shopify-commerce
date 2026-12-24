@@ -19,8 +19,24 @@
 
   {%- if featured_collection.products_count > 0 -%}
     <div class="product-rail" data-product-rail data-scroll-rail data-auto-rail>
-      {%- for product in featured_collection.products limit: section.settings.products_to_show -%}
-        <div class="product-rail__item">{% render 'product-card', product: product, show_vendor: section.settings.show_vendor %}</div>
+      {%- liquid
+        assign rail_items = featured_collection.products
+        if request.page_type == 'index'
+          capture rail_order
+            render 'homepage-product-order', items: rail_items
+          endcapture
+          assign rail_items = rail_order | split: ','
+        endif
+      -%}
+      {%- for item in rail_items limit: section.settings.products_to_show -%}
+        {%- liquid
+          assign rail_product = item
+          if request.page_type == 'index'
+            assign product_index = item | plus: 0
+            assign rail_product = featured_collection.products[product_index]
+          endif
+        -%}
+        <div class="product-rail__item">{% render 'product-card', product: rail_product, show_vendor: section.settings.show_vendor %}</div>
       {%- endfor -%}
     </div>
   {%- else -%}

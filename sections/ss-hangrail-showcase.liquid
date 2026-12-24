@@ -1648,8 +1648,24 @@
       {%- endif -%}
 
       <div class="hrs-rack-{{ section.id }}" data-hrs-rack>
-        {%- assign item_index = 0 -%}
-        {%- for block in section.blocks -%}
+        {%- liquid
+          assign item_index = 0
+          assign rack_items = section.blocks
+          if request.page_type == 'index'
+            capture rack_order
+              render 'homepage-product-order', items: section.blocks, from_blocks: true
+            endcapture
+            assign rack_items = rack_order | split: ','
+          endif
+        -%}
+        {%- for rack_item in rack_items -%}
+          {%- liquid
+            assign block = rack_item
+            if request.page_type == 'index'
+              assign block_index = rack_item | plus: 0
+              assign block = section.blocks[block_index]
+            endif
+          -%}
           {%- if block.type == 'product' -%}
             {%- liquid
               assign item_index = item_index | plus: 1
