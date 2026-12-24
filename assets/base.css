@@ -928,7 +928,7 @@ h1 {
   }
 }
 
-/* Extend the mobile artwork behind the shopping links and slide controls. */
+/* Extend the mobile artwork behind the shopping links. */
 @media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) {
   .hero-shell--catalog {
     /* The 76px header spacer already includes 4px below the pill. */
@@ -941,7 +941,7 @@ h1 {
   }
 
   .hero-shell--catalog .hero {
-    /* Keep all three slides the same height, including the controls. */
+    /* Keep all three slides the same height. */
     height: calc(62.5vw + 92px);
     min-height: 0;
     max-height: calc(100svh - var(--notch-space) - 56px);
@@ -957,19 +957,12 @@ h1 {
   }
 
   .hero-shell--catalog .hero__slide {
-    /* Fill the banner while keeping the focal products above the buttons. */
     object-fit: cover;
     object-position: center;
-    padding-bottom: 52px;
-  }
-
-  /* The taller lighting composition has a fourth row above the controls. */
-  .hero-shell--catalog .hero__slide--lights {
-    padding-bottom: 66px;
   }
 
   .hero-shell--catalog .hero__sale {
-    top: calc(50% - 26px);
+    top: 43%;
     left: 50%;
     font-size: clamp(16px, 5.2vw, 38px);
   }
@@ -987,17 +980,22 @@ h1 {
     display: none;
   }
 
-  .hero-shell--catalog .hero__dots {
-    bottom: 0;
+  /* Leave slide selection available to keyboard and screen reader users. */
+  .hero-shell--catalog .hero__dots:not(:focus-within) {
+    clip-path: inset(50%);
+    pointer-events: none;
   }
 
-  .hero-shell--catalog .hero__dot:not(.is-active) {
-    background-color: rgb(255 255 255 / 80%);
+  .hero-shell--catalog .hero__dots:focus-within {
+    inset: 6px auto auto 50%;
+    transform: translateX(-50%);
+    background: rgb(0 0 0 / 70%);
+    border-radius: 999px;
   }
 
   .hero-shell--catalog .hero__content {
     position: absolute;
-    bottom: 30px;
+    bottom: 14px;
     display: block;
     width: 100%;
     padding: 0 12px;
@@ -1093,11 +1091,9 @@ h1 {
   .hero-shell--catalog .hero__slide {
     object-fit: contain;
     transform: scale(1.12);
-    padding-bottom: 0;
   }
 
   .hero-shell--catalog .hero__sale {
-    top: 43%;
     font-size: 3vw;
   }
 }

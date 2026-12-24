@@ -142,6 +142,23 @@ document.documentElement.classList.add('js');
         select(index);
         start();
       }));
+
+      // Allow horizontal swipes without intercepting taps or vertical scrolling.
+      const media = hero.querySelector('.hero__media');
+      let swipeStart;
+      media?.addEventListener('touchstart', (event) => {
+        swipeStart = event.touches.length === 1 ? event.touches[0] : null;
+      }, { passive: true });
+      media?.addEventListener('touchend', (event) => {
+        if (!swipeStart) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - swipeStart.clientX;
+        const dy = end.clientY - swipeStart.clientY;
+        swipeStart = null;
+        if (Math.abs(dx) < 40 || Math.abs(dx) <= Math.abs(dy)) return;
+        select(active + (dx < 0 ? 1 : -1));
+        start();
+      }, { passive: true });
       start();
     });
   }
