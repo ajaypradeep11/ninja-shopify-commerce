@@ -1,8 +1,16 @@
 {%- assign all_products_sorted = routes.all_products_collection_url | append: '?sort_by=best-selling' -%}
 <section class="section-pad" data-scroll-nav>
   <div class="container-wide">
-  <div class="section-heading section-heading--rail">
-    <h2>{{ section.settings.heading }}</h2>
+  <div class="section-heading section-heading--rail collection-tiles-heading">
+    <h2>
+      {%- assign heading = section.settings.heading | downcase -%}
+      {%- if heading == 'shop by category' -%}
+        {%- assign category = section.settings.heading | split: ' ' | last -%}
+        <span class="category-heading-prefix">{{ section.settings.heading | remove_last: category }}</span>{{ category }}
+      {%- else -%}
+        {{ section.settings.heading }}
+      {%- endif -%}
+    </h2>
     <div class="anime-nav">
       {%- if section.settings.link_label != blank -%}
         <a class="tiles-link" href="{{ section.settings.link | default: all_products_sorted }}">{{ section.settings.link_label }}</a>

@@ -931,19 +931,20 @@ h1 {
 /* Extend the mobile artwork behind the shopping links and slide controls. */
 @media (max-width: 767px), (pointer: coarse) and (max-width: 1024px) {
   .hero-shell--catalog {
-    padding-inline: 0;
+    /* The 76px header spacer already includes 4px below the pill. */
+    padding: 14px 0 0;
   }
 
   .shopify-section:has(> .hero-shell--catalog) + .section-divider .selvedge {
-    /* Override only the top half of the inline divider spacing. */
-    margin-block-start: 4px !important;
+    /* The category section supplies its own 8px of top padding. */
+    margin-block: 8px 0 !important;
   }
 
   .hero-shell--catalog .hero {
-    /* Keep the divider in place as the controls move onto the artwork. */
-    height: calc(62.5vw + 94px);
+    /* Keep all three slides the same height, including the controls. */
+    height: calc(62.5vw + 92px);
     min-height: 0;
-    max-height: calc(100svh - var(--notch-space) - 54px);
+    max-height: calc(100svh - var(--notch-space) - 56px);
     aspect-ratio: auto;
     border-radius: 0;
     background: #fff;
@@ -956,15 +957,13 @@ h1 {
   }
 
   .hero-shell--catalog .hero__slide {
+    object-fit: contain;
     object-position: center;
-  }
-
-  .hero-shell--catalog .hero__slide--lights {
-    object-position: center 20%;
+    padding-bottom: 72px;
   }
 
   .hero-shell--catalog .hero__sale {
-    top: 43%;
+    top: calc(50% - 36px);
     left: 50%;
     font-size: clamp(16px, 5.2vw, 38px);
   }
@@ -1041,11 +1040,41 @@ h1 {
   .hero-shell--catalog .hero__actions .button:active {
     transform: scale(.96);
   }
+
+  .template-index .collection-tiles-heading {
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .template-index .collection-tiles-heading h2 {
+    font-size: clamp(19px, 6.25vw, 30px);
+  }
+
+  .template-index .category-heading-prefix {
+    display: none;
+  }
+
+  .template-index .collection-tiles-heading .anime-nav {
+    gap: clamp(5px, 2vw, 12px);
+  }
+
+  .template-index .collection-tiles-heading .tiles-link {
+    margin-bottom: 0;
+    white-space: nowrap;
+    letter-spacing: .04em;
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) and (pointer: coarse) {
   .hero-shell--catalog {
-    padding-top: calc(var(--notch-space) + 12px);
+    padding-top: calc(var(--notch-space) + 24px);
+  }
+
+  .hero-shell--catalog .hero {
+    height: calc(62.5vw + 82px);
+    max-height: calc(100svh - var(--notch-space) - 66px);
   }
 }
 
@@ -1056,10 +1085,11 @@ h1 {
   }
 
   .hero-shell--catalog .hero__slide {
-    object-fit: contain;
+    padding-bottom: 0;
   }
 
   .hero-shell--catalog .hero__sale {
+    top: 43%;
     font-size: 3vw;
   }
 }
