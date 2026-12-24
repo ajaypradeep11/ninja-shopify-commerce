@@ -201,7 +201,7 @@
         </div>
       </div>
 
-      <!-- Drawer is intentionally outside the glass pill. -->
+      <!-- Keep the full-screen drawer outside the pill. -->
       <div class="menu-drawer" data-menu-drawer hidden>
         <button
           class="menu-drawer__scrim"
@@ -286,13 +286,11 @@
   </header>
 {% stylesheet %}
     .site-header__pill {
-      background: rgba(40, 38, 35, 0.72);
+      background: #423f3c;
       border: 1px solid rgba(255, 255, 255, 0.2);
       box-shadow:
         0 12px 32px rgba(0, 0, 0, 0.35),
         inset 0 1px rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(18px) saturate(140%);
-      -webkit-backdrop-filter: blur(18px) saturate(140%);
     }
 
     .menu-drawer {
@@ -455,12 +453,9 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      height: 0;
-    }
-
-    #shopify-section-{{ section.id }} .site-header {
-      position: relative;
-      top: auto;
+      /* Give the sticky section a real box without moving the hero down. */
+      height: var(--notch-space);
+      margin-bottom: calc(-1 * var(--notch-space));
     }
   {% endstyle %}
 {% schema %}
